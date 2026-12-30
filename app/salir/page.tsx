@@ -54,7 +54,7 @@ export default function SalirPage() {
           margin: '0 0 12px',
         }}
       >
-        FÉNIX ACADEMY
+        APEX LIVE
       </p>
       <h1
         style={{
@@ -68,7 +68,7 @@ export default function SalirPage() {
         Sesión finalizada
       </h1>
       <p style={{ fontSize: '16px', color: '#6b6b8a', margin: '0 0 40px', maxWidth: '320px' }}>
-        Gracias por participar. Nos vemos en el próximo webinar.
+        Gracias por participar.
       </p>
 
       {/* Botón cerrar */}
@@ -90,7 +90,7 @@ export default function SalirPage() {
       </button>
 
       <p style={{ marginTop: '48px', fontSize: '11px', color: '#2a2a3d' }}>
-        © Fénix Academy LLC · academyfenix.com
+        APEX Live · apexbyfenix.com
       </p>
     </main>
   );

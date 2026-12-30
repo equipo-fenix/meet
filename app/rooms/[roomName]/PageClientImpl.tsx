@@ -25,10 +25,12 @@ import {
   RoomEvent,
   TrackPublishDefaults,
   VideoCaptureOptions,
+  DisconnectReason,
 } from 'livekit-client';
 import { VideoEnhanceProcessor, isVideoEnhanceSupported } from '@/lib/VideoEnhanceProcessor';
 import { useRoomModeration, PendingInviteType } from '@/lib/useRoomModeration';
 import { useRouter } from 'next/navigation';
+import { esSalidaNormal, textoDelMotivo } from '@/lib/desconexion';
 import { useSetupE2EE } from '@/lib/useSetupE2EE';
 import { useLowCPUOptimizer } from '@/lib/usePerfomanceOptimiser';
 import toast from 'react-hot-toast';
@@ -85,10 +87,13 @@ export function PageClientImpl(props: {
         // La puerta dijo que no. Devolvemos a la persona al lobby con un motivo
         // en su idioma, en vez de dejarla mirando una pantalla en blanco.
         setPreJoinChoices(undefined);
+        const motivo = resp.status === 403 ? await resp.json().catch(() => null) : null;
         setJoinError(
-          resp.status === 403
-            ? 'Este enlace no da acceso por sí solo. Entra desde tu agenda en la Academia o pide al anfitrión que te deje pasar.'
-            : 'No pudimos conectarte a la sala. Vuelve a intentarlo en unos segundos.',
+          motivo?.error === 'session_ended'
+            ? 'Esta sesión terminó.'
+            : resp.status === 403
+              ? 'Este enlace no da acceso por sí solo. Pide al anfitrión que te deje pasar.'
+              : 'No pudimos conectarte a la sala. Vuelve a intentarlo en unos segundos.',
         );
         return;
       }
@@ -145,6 +150,7 @@ export function PageClientImpl(props: {
             )}
             <PreJoin
               defaults={preJoinDefaults}
+              persistUserChoices={false}
               onSubmit={handlePreJoinSubmit}
               onError={handlePreJoinError}
             />
@@ -472,7 +478,19 @@ function VideoConferenceComponent(props: {
   }, []);
 
   const router = useRouter();
-  const handleOnLeave = React.useCallback(() => router.push('/salir'), [router]);
+  // Solo salir, terminar la sala o ser expulsado llevan a /salir; una falla se muestra con su motivo (antes todo iba a
+  // «Sesión finalizada» y el anfitrión no sabía por qué lo habían sacado).
+  const [fallaDeSala, setFallaDeSala] = React.useState<string | null>(null);
+  const handleOnLeave = React.useCallback(
+    (reason?: DisconnectReason) => {
+      if (esSalidaNormal(reason)) router.push('/salir');
+      else {
+        console.error('[meet] desconexión inesperada', reason);
+        setFallaDeSala(textoDelMotivo(reason));
+      }
+    },
+    [router],
+  );
   const handleError = React.useCallback((error: Error) => {
     console.error(error);
     if (error?.name === 'NotAllowedError' || error?.name === 'NotFoundError') return;
@@ -605,6 +623,49 @@ function VideoConferenceComponent(props: {
 
   return (
     <div className="lk-room-container">
+      {fallaDeSala && (
+        <div
+          role="alert"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 10002,
+            background: 'rgba(0,0,0,0.8)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <div
+            style={{
+              background: '#12121a',
+              border: '1px solid rgba(220,38,38,0.4)',
+              borderRadius: 16,
+              padding: '28px 24px',
+              maxWidth: 360,
+              textAlign: 'center',
+              color: '#fff',
+            }}
+          >
+            <p style={{ fontWeight: 800, marginBottom: 8 }}>La sala se desconectó</p>
+            <p style={{ fontSize: 14, color: '#fca5a5', marginBottom: 18 }}>{fallaDeSala}</p>
+            <button
+              onClick={() => window.location.reload()}
+              style={{
+                padding: '10px 22px',
+                borderRadius: 10,
+                border: 'none',
+                fontWeight: 800,
+                cursor: 'pointer',
+                background: '#C9A84C',
+                color: '#0a0a0f',
+              }}
+            >
+              Volver a entrar
+            </button>
+          </div>
+        </div>
+      )}
       <RoomContext.Provider value={room}>
         <KeyboardShortcuts />
 
