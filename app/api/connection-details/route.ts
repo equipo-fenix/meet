@@ -2,6 +2,7 @@ import { randomString } from '@/lib/client-utils';
 import { getLiveKitURL } from '@/lib/getLiveKitURL';
 import { ConnectionDetails } from '@/lib/types';
 import { verifyRoomPass, roomPassEnforced, sessionIdFromVerifiedPass } from '@/lib/roomPass';
+import { laSesionTermino } from '@/lib/sesionTerminada';
 import { AccessToken, AccessTokenOptions, TrackSource, VideoGrant } from 'livekit-server-sdk';
 import { NextRequest, NextResponse } from 'next/server';
 
@@ -53,6 +54,14 @@ export async function GET(request: NextRequest) {
         JSON.stringify({ error: 'room_pass_required', reason: passCheck.reason }),
         { status: 403, headers: { 'Content-Type': 'application/json' } },
       );
+    }
+
+    // «Finalizar» termina para todos y para siempre: un pase viejo (dura 6-12 h) no vuelve a abrir una sesión terminada.
+    if (passCheck.valid && (await laSesionTermino(sessionIdFromVerifiedPass(passCheck)))) {
+      return new NextResponse(JSON.stringify({ error: 'session_ended' }), {
+        status: 403,
+        headers: { 'Content-Type': 'application/json' },
+      });
     }
 
     // Periodo de transición: mientras FENIX_ROOM_ENFORCE no esté en '1', las

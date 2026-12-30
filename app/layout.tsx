@@ -6,14 +6,12 @@ import { Toaster } from 'react-hot-toast';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Fénix Live | Plataforma de video en vivo',
-    template: '%s | Fénix Live',
+    default: 'APEX Live | Plataforma de video en vivo',
+    template: '%s | APEX Live',
   },
   description:
-    'La plataforma de video en vivo de Fénix Academy. Únete a sesiones en vivo, webinars y reuniones privadas con César Escobar.',
+    'APEX Live: sesiones en vivo, webinars y reuniones privadas de tu empresa.',
   twitter: {
-    creator: '@fenixacademy',
-    site: '@fenixacademy',
     card: 'summary_large_image',
   },
   openGraph: {
@@ -26,7 +24,7 @@ export const metadata: Metadata = {
         type: 'image/png',
       },
     ],
-    siteName: 'Fénix Live',
+    siteName: 'APEX Live',
   },
   icons: {
     icon: {

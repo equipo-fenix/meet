@@ -39,7 +39,7 @@ export default function Page() {
             margin: '0 0 12px',
           }}
         >
-          FÉNIX ACADEMY
+          APEX LIVE
         </p>
         <h1
           style={{
@@ -50,10 +50,10 @@ export default function Page() {
             lineHeight: 1.1,
           }}
         >
-          Fénix <span style={{ color: '#C9A84C' }}>Live</span>
+          APEX <span style={{ color: '#C9A84C' }}>Live</span>
         </h1>
         <p style={{ fontSize: '15px', color: '#6b6b8a', margin: 0 }}>
-          Plataforma de video en vivo · academyfenix.com
+          Plataforma de video en vivo · apexbyfenix.com
         </p>
       </div>
 
@@ -140,10 +140,10 @@ export default function Page() {
           lineHeight: 1.8,
         }}
       >
-        © Fénix Academy LLC · meet.academyfenix.com
+        APEX Live · apexbyfenix.com
         <br />
         <a
-          href="https://academyfenix.com/privacidad"
+          href="https://apexbyfenix.com/privacy"
           target="_blank"
           rel="noopener noreferrer"
           style={{ color: '#8a8aa5' }}
@@ -152,7 +152,7 @@ export default function Page() {
         </a>
         {' · '}
         <a
-          href="https://academyfenix.com/terminos"
+          href="https://apexbyfenix.com/terms"
           target="_blank"
           rel="noopener noreferrer"
           style={{ color: '#8a8aa5' }}
