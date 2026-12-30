@@ -9,8 +9,7 @@ export const metadata: Metadata = {
     default: 'APEX Live | Plataforma de video en vivo',
     template: '%s | APEX Live',
   },
-  description:
-    'APEX Live: sesiones en vivo, webinars y reuniones privadas de tu empresa.',
+  description: 'APEX Live: sesiones en vivo, webinars y reuniones privadas de tu empresa.',
   twitter: {
     card: 'summary_large_image',
   },

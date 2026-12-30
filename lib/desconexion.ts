@@ -16,6 +16,7 @@ export function esSalidaNormal(reason?: DisconnectReason): boolean {
 }
 
 export function textoDelMotivo(reason?: DisconnectReason): string {
-  const nombre = reason === undefined ? 'desconocido' : (DisconnectReason[reason] ?? String(reason));
+  const nombre =
+    reason === undefined ? 'desconocido' : (DisconnectReason[reason] ?? String(reason));
   return `Se perdió la conexión con la sala (${nombre}).`;
 }

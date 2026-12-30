@@ -627,16 +627,39 @@ function VideoConferenceComponent(props: {
         <div
           role="alert"
           style={{
-            position: 'fixed', inset: 0, zIndex: 10002, background: 'rgba(0,0,0,0.8)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            position: 'fixed',
+            inset: 0,
+            zIndex: 10002,
+            background: 'rgba(0,0,0,0.8)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
           }}
         >
-          <div style={{ background: '#12121a', border: '1px solid rgba(220,38,38,0.4)', borderRadius: 16, padding: '28px 24px', maxWidth: 360, textAlign: 'center', color: '#fff' }}>
+          <div
+            style={{
+              background: '#12121a',
+              border: '1px solid rgba(220,38,38,0.4)',
+              borderRadius: 16,
+              padding: '28px 24px',
+              maxWidth: 360,
+              textAlign: 'center',
+              color: '#fff',
+            }}
+          >
             <p style={{ fontWeight: 800, marginBottom: 8 }}>La sala se desconectó</p>
             <p style={{ fontSize: 14, color: '#fca5a5', marginBottom: 18 }}>{fallaDeSala}</p>
             <button
               onClick={() => window.location.reload()}
-              style={{ padding: '10px 22px', borderRadius: 10, border: 'none', fontWeight: 800, cursor: 'pointer', background: '#C9A84C', color: '#0a0a0f' }}
+              style={{
+                padding: '10px 22px',
+                borderRadius: 10,
+                border: 'none',
+                fontWeight: 800,
+                cursor: 'pointer',
+                background: '#C9A84C',
+                color: '#0a0a0f',
+              }}
             >
               Volver a entrar
             </button>
